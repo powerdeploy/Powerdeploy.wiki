@@ -36,6 +36,6 @@ Whether you're trying to auto deploy an application for the first time or round 
 
 Rolling directories, How to deploy different types of applications, ways to build the right package (especially console applications), admin rights
 
-![Overview](images/two-stage-overview.png)
+[[images/two-stage-overview.png]]
 
 [PowerShell]: http://technet.microsoft.com/en-us/library/bb978526.aspx
