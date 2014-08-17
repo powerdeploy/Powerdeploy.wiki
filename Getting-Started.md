@@ -41,7 +41,7 @@ Before you can can use Powerdeploy to create a package, you'll need to make sure
 Import-Module powerdeploy
 ```
 
-Once the module is loaded, [New-DeploymentPackage](New-DeploymentPackage-Cmdlet) can take care of the details of turning your staging folder into a package.
+Once the module is loaded, use [New-DeploymentPackage](New-DeploymentPackage-Cmdlet) turn your your staging folder into a package.
 
 ```
 New-DeploymentPackage c:\temp\package ShowConfiguration 1.2.3 c:\temp
@@ -68,7 +68,7 @@ You should now have a new folder `c:\temp\consoleapp` with `showconfig.exe` insi
 
 Go ahead and run it.  You should see the configuration settings that were part of your source `app.config`.  Powerdeploy can [automatically update your settings](Config-Settings-Convention) based on [configuration variables](Configuration-Variables) as well.  You may want to [try it with the tutorial application](Getting-Started-Configuration).
 
-You're still missing out on a big part of Powerdeploy's value, [two-stage deployment](Deploy-Package), which enables you to send Powerdeploy and your package to another computer for installation.  If you're up for it, [continue on with the tutorial](Getting-Started-Remote).
+You're still missing out on a big part of Powerdeploy's value. [Two-stage deployment](Deploy-Package) enables you to send Powerdeploy and your package to another computer for installation.  If you're up for it, [continue on with the tutorial](Getting-Started-Remote).
 
 ### Related Topics ###
 
