@@ -1,5 +1,7 @@
 Powerdeploy is a lightweight application deployment tool built on [PowerShell][] that is simple enough to get up and running right away but powerful enough to deploy just about any application.
 
+Want to jump right in?  Try [getting started](Getting-Started).
+
 ## Guiding Principles ##
 
 If you have a team of people who can script installs and manage deployments, or high-end deployment orchestration tools, you probably have everything you need to continuously deploy your applications.  On the other hand, continuous deployment doesn't require expensive tools or complicated infrastructure.  

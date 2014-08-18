@@ -53,7 +53,7 @@ You should now have a new file called `PD_ShowConfiguration_1.2.3.zip` in `c:\te
 
 ### Install the package ###
 
-Although you'll often want to take advantage of Powerdeploy's [two-stage deployment](Deploy-Package), you can always install an application locally as well, using [Install-DeploymentPackage](Install-DeploymentPackage-Cmdlet).  This is also a great way to test a deployment.
+Although you'll often want to take advantage of Powerdeploy's [two-stage deployment](Concepts/Two-Stage), you can always install an application locally as well, using [Install-DeploymentPackage](Install-DeploymentPackage-Cmdlet).  This is also a great way to test a deployment.
 
 ```
 # Install our application, configured for the UAT environment
@@ -68,9 +68,9 @@ You should now have a new folder `c:\temp\consoleapp` with `showconfig.exe` insi
 
 Go ahead and run it.  You should see the configuration settings that were part of your source `app.config`.  Powerdeploy can [automatically update your settings](Config-Settings-Convention) based on [configuration variables](Configuration-Variables) as well.  You may want to [try it with the tutorial application](Getting-Started-Configuration).
 
-You're still missing out on a big part of Powerdeploy's value. [Two-stage deployment](Deploy-Package) enables you to send Powerdeploy and your package to another computer for installation.  If you're up for it, [continue on with the tutorial](Getting-Started-Remote).
+You're still missing out on a big part of Powerdeploy's value. [Two-stage deployment](Concepts/Two-Stage) enables you to send Powerdeploy and your package to another computer for installation.  If you're up for it, [continue on with the tutorial](Getting-Started-Remote).
 
 ### Related Topics ###
 
-* [Powerdeploy's two-stage deployment](Deploy-Package)
+* [Powerdeploy's two-stage deployment](Concepts/Two-Stage)
 * [Working with configuration variables](Configuration-Variables)
