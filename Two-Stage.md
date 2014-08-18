@@ -12,4 +12,4 @@ The first stage of the deployment is initiated by the `Invoke-Powerdeploy` cmdle
 * Execute `Install-Package` on the remote computer
 
 ## Stage Two ###
-The second stage of the deployment is executed on the remote computer through the `Install-Package` cmdlet.  This is functionally the same as [running the installation locally](../Usage/Install-Package) on the remote computer after manually copying the module and package to the remote computer.
+The second stage of the deployment is executed on the remote computer through the `Install-Package` cmdlet.  This is functionally the same as [running the installation locally](Install-Package) on the remote computer after manually copying the module and package to the remote computer.
