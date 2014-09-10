@@ -19,7 +19,7 @@ The relative location and names of the configuration files determine the scope t
 ```
 /
 |-- app/
-    |-- MyWebApplication/
+    |-- MyWebsite/
         |-- 1.0.0/
             |-- development.settings.pson
             |-- integration.settings.pson
@@ -31,7 +31,6 @@ The relative location and names of the configuration files determine the scope t
     |-- production.settings.pson
     |-- webserver01.production.settings.pson
     |-- webserver02.production.settings.pson
-    |-- settings.pson
 ```
 
 > The structure has changed dramatically from earlier versions of Powerdeploy to improve maintainability of the files and to make comparison of different environments easier (through the use of whatever diff tool you are familiar with).
@@ -88,9 +87,6 @@ Note that either scenario works the same from a configuration perspective.  You 
 > Remember that these are _deployment-time_ configuration variables.  They won't change running applications when they are updated.  If you update an environment setting due to a change in the environment (relocating a database, changing a password, moving a web service), you'll need to redeploy the application for the settings to be effective.
 
 Environment variables are retrieved from the `env\<environment-name>\settings.pson` file where your configuration is stored.
-
-#### Global Environment Fallback
-Environment-scoped variable also have a fallback similar to application-scoped variables.  Default values can be specified in 'env\settings.pson' and will only apply if there are not more specific environment settings with the same key.
 
 ## Placeholders
 Since environment-scoped variables are not longer applied implicitly, applications must have a way to explicitly reference them.
