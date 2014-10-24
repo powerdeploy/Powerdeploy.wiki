@@ -129,7 +129,7 @@ Also assume that we've specified settings for version `1.0.0` of the `MyWebSite`
 and settings for the `acceptance` environment for the application.
 
 ```powershell
-# settings\app\MyWebsite\1.0.0\acceptance\settings.pson
+# settings\app\MyWebsite\1.0.0\acceptance.settings.pson
 @{
     'DebugLevel' = 'Warn'
     'OtherServiceUrl' = 'http://otherhost:8124/getvalues'
