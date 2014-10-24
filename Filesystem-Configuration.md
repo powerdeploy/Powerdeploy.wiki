@@ -89,7 +89,7 @@ Note that either scenario works the same from a configuration perspective.  You 
 Environment variables are retrieved from the `env\<environment-name>\settings.pson` file where your configuration is stored.
 
 ## Placeholders
-Since environment-scoped variables are not longer applied implicitly, applications must have a way to explicitly reference them.
+Since environment-scoped variables are no longer applied implicitly (as they were with earlier versions of Powerdeploy < 1.0), applications must have a way to explicitly reference them.
 
 Application-scoped variables can use a placeholder that will resolve to an environment-specific value using the `${env:<variable-name>}` syntax as the value of variable.  For example, to resolve a `DbConnection` variable the value of a `SqlDatabase` variable specified in the environment settings:
 
