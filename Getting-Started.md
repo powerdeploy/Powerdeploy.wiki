@@ -44,7 +44,9 @@ Import-Module powerdeploy
 Once the module is loaded, use [New-DeploymentPackage](New-DeploymentPackage-Cmdlet) turn your your staging folder into a package.
 
 ```
-New-DeploymentPackage c:\temp\package ShowConfiguration 1.2.3 -OutputDirectoryPath c:\temp
+New-DeploymentPackage `
+    c:\temp\package ShowConfiguration 1.2.3 `
+    -OutputDirectoryPath c:\temp
 ```
 
 You should now have a new file called `PD_ShowConfiguration_1.2.3.zip` in `c:\temp`.
@@ -57,7 +59,10 @@ Although you'll often want to take advantage of Powerdeploy's [two-stage deploym
 
 ```
 # Install our application, configured for the UAT environment
-Install-DeploymentPackage c:\temp\PD_ShowConfiguration_1.2.3.zip -Environment UAT -TargetPath c:\temp\showconfig
+Install-DeploymentPackage `
+    c:\temp\PD_ShowConfiguration_1.2.3.zip `
+    -Environment UAT `
+    -PackageTargetPath c:\temp\showconfig
 ```
 
 >It may seem odd that we need to supply the environment to install the application, but sometimes you'll have installation scripts within your package that will need to know which environment is being targeted.
