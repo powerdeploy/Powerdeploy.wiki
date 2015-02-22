@@ -44,7 +44,7 @@ Import-Module powerdeploy
 Once the module is loaded, use [New-DeploymentPackage](New-DeploymentPackage-Cmdlet) turn your your staging folder into a package.
 
 ```
-New-DeploymentPackage c:\temp\package ShowConfiguration 1.2.3 c:\temp
+New-DeploymentPackage c:\temp\package ShowConfiguration 1.2.3 -OutputDirectoryPath c:\temp
 ```
 
 You should now have a new file called `PD_ShowConfiguration_1.2.3.zip` in `c:\temp`.
