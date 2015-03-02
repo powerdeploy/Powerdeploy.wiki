@@ -33,7 +33,9 @@ The relative location and names of the configuration files determine the scope t
     |-- webserver02.production.settings.pson
 ```
 
-> The structure has changed dramatically from earlier versions of Powerdeploy to improve maintainability of the files and to make comparison of different environments easier (through the use of whatever diff tool you are familiar with).
+> The structure has changed dramatically from earlier versions of Powerdeploy to
+> improve maintainability of the files and to make comparison of different
+> environments easier (through the use of whatever diff tool you are familiar with).
 
 ## Scoping
 
@@ -52,8 +54,17 @@ Including the version number allows the configuration to vary over time as chang
 
 Application variables are retrieved from the `app\<application-name>\<application-version>\<environment-name>.settings.pson` file where your configuration is stored.
 
+> __Note:__ the environment name part of the filename must contain only the
+> following characters or the file will not be parsed: letters, numbers, hyphen (-),
+> underscore (_), and hash/pound (#).
+
 #### Environment Fallback
-Variables for each environment to which an application will be deployed are specified in individual settings files (`integration.settings.pson` for example), one for each environment.  In cases where an application will have identical values regardless of environment or where a specific value will have a default with overrides for some environments, you can add values to a `settings.pson` without an environment prefix.
+Variables for each environment to which an application will be deployed are
+specified in individual settings files (`integration.settings.pson` for example),
+one for each environment.  In cases where an application will have identical
+values regardless of environment or where a specific value will have a default
+with overrides for some environments, you can add values to a `settings.pson`
+without an environment prefix.
 
 #### Version Fallback
 Creating a version directory for every version of your application would be tedious and error prone and applications are not likely to change configuration requirements with every new version (especially in high frequency deployment environments).
@@ -87,6 +98,10 @@ Note that either scenario works the same from a configuration perspective.  You 
 > Remember that these are _deployment-time_ configuration variables.  They won't change running applications when they are updated.  If you update an environment setting due to a change in the environment (relocating a database, changing a password, moving a web service), you'll need to redeploy the application for the settings to be effective.
 
 Environment variables are retrieved from the `env\<environment-name>\settings.pson` file where your configuration is stored.
+
+> __Note:__ the environment name part of the filename must contain only the
+> following characters or the file will not be parsed: letters, numbers, hyphen (-),
+> underscore (_), and hash/pound (#).
 
 ## Placeholders
 Since environment-scoped variables are no longer applied implicitly (as they were with earlier versions of Powerdeploy < 1.0), applications must have a way to explicitly reference them.
