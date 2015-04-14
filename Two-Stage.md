@@ -9,7 +9,7 @@ The first stage of the deployment is initiated by the `Invoke-Powerdeploy` cmdle
 * Transfer the Powerdeploy module to the remote computer
 * Transfer the deployment package to the remote computer
 * Send configuration variables to the remote computer
-* Execute `Install-Package` on the remote computer
+* Execute `Install-DeploymentPackage` on the remote computer
 
 ## Stage Two ###
-The second stage of the deployment is executed on the remote computer through the `Install-Package` cmdlet.  This is functionally the same as [running the installation locally](Install-Package) on the remote computer after manually copying the module and package to the remote computer.
+The second stage of the deployment is executed on the remote computer through the `Install-DeploymentPackage` cmdlet.  This is functionally the same as [running the installation locally](Install-DeploymentPackage) on the remote computer after manually copying the module and package to the remote computer.
