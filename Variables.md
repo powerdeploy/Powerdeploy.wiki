@@ -51,6 +51,8 @@ Get-ConfigurationVariable `
 
 You can filter the variables using the appropriate switches.  If only `SettingsPath` is supplied, all variables will be returned.
 
+See [examples for filesystem based configuration](Filesystem-Configuration#example) for examples of how the filtering works.
+
 ### Previewing variable replacement ###
 
 Since environment-scoped variables aren't applicable unless referenced by application-scoped variables, you need to merge them together before to see what he _actual_ values will be.  The `-Resolve` parameter instructs `Get-ConfigurationVariable` to merge environment-scoped variables into any application-scoped variables that reference them.
@@ -79,8 +81,6 @@ Get-ConfigurationVariable `
     -Resolve `
     -AsHashTable
 ```
-
-See [examples for filesystem based configuration](Filesystem-Configuration#example) for examples of how the filtering works.
 
 ## Questions
 
