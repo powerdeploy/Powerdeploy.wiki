@@ -41,17 +41,13 @@ Although you can roll your own, Powerdeploy also includes support for a simple [
 Once your configuration is made available, you can use `Get-ConfigurationVariable` to retrieve the applicable configuration.
 
 ```powershell
-Get-ConfigurationVariable `
+C:\> Get-ConfigurationVariable `
     -SettingsPath c:\mysettings.store `
     -ApplicationName MyWebsite `
     -Version 1.0.0 `
     -EnvironmentName Integration `
     -ComputerName testserver | Format-Table
-```
 
-A collection of objects will be returned that indicate the name and value of the variable as well as the scope of the variable.
-
-```
 Scope                               Name              Value                                                                      Type      ScopeName                      
 -----                               ----              -----                                                                      ----      ---------                      
 {Environment}                       SqlDatabase       Data Source=DBServer\int;Initial Catalog=AppData;Integrated Security=True; NameValue {integration}                  
@@ -64,6 +60,8 @@ Scope                               Name              Value                     
 {Application, Version, Environment} DebugLevel        Warn                                                                       NameValue {MyWebsite, 1.0.0, integration}
 ```
 
+A collection of objects will be returned that indicate the name and value of the variable as well as the scope of the variable.
+
 You can filter the variables using the appropriate switches.  If only `SettingsPath` is supplied, all variables will be returned.
 
 See [examples for filesystem based configuration](Filesystem-Configuration#example) for examples of how the filtering works.
@@ -73,28 +71,26 @@ See [examples for filesystem based configuration](Filesystem-Configuration#examp
 Since environment-scoped variables aren't applicable unless referenced by application-scoped variables, you need to merge them together before to see what he _actual_ values will be.  The `-Resolve` parameter instructs `Get-ConfigurationVariable` to merge environment-scoped variables into any application-scoped variables that reference them.
 
 ```powershell
-Get-ConfigurationVariable `
+C:\> Get-ConfigurationVariable `
     -SettingsPath c:\mysettings.store `
     -ApplicationName MyWebsite `
     -Version 1.0.0 `
     -EnvironmentName Integration `
     -ComputerName testserver `
     -Resolve | Format-Table
-```
 
-In the output using `-Resolve`, notice that only application values are returned.  The environment-scoped variables are no longer required because we've resolved all of the references to environment-scoped variables that were used in the application-scoped variables.  Since Powerdeploy does not use environment-scoped variables unless they are explicitly referenced, they are not needed once they've been resolved.
-
-Also notice that the `PaymentProcessor` variable value is now the actual URL and not an environment placeholder.
-
-```
 Scope                               Name             Value                           Type      ScopeName                      
 -----                               ----             -----                           ----      ---------                      
 {Application, Version, Environment} DebugLevel       Warn                            NameValue {MyWebsite, 1.0.0, integration}
 {Application, Version, Environment} HostUrl          http://localhost:8888           NameValue {MyWebsite, 1.0.0, integration}
 {Application, Version, Environment} ApiVersion       1.0.0                           NameValue {MyWebsite, 1.0.0, integration}
 {Application, Version, Environment} PaymentProcessor http://paymentsite.local/test   NameValue {MyWebsite, 1.0.0, integration}
-{Application, Version, Environment} OtherServiceUrl  http://otherhost:8122/getvalues NameValue {MyWebsite, 1.0.0, integration}    
+{Application, Version, Environment} OtherServiceUrl  http://otherhost:8122/getvalues NameValue {MyWebsite, 1.0.0, integration} 
 ```
+
+In the output using `-Resolve`, notice that only application values are returned.  The environment-scoped variables are no longer required because we've resolved all of the references to environment-scoped variables that were used in the application-scoped variables.  Since Powerdeploy does not use environment-scoped variables unless they are explicitly referenced, they are not needed once they've been resolved.
+
+Also notice that the `PaymentProcessor` variable value is now the actual URL and not an environment placeholder.
 
 ### Generating a hashtable ###
 
@@ -109,19 +105,17 @@ Get-ConfigurationVariable `
     -ComputerName testserver `
     -Resolve `
     -AsHashTable
-```
 
-When the variables are output as a hashtable, all of the extraneous properties of the variables is excluded.  Only the name value pairs are returned.  This is the format that Powerdeploy expects to be specified when using `Invoke-Powerdeploy` or `Install-DeploymentPackage`. 
-
-```
 Name                           Value                          
 ----                           -----                          
 HostUrl                        http://localhost:8888          
 ApiVersion                     1.0.0                          
 PaymentProcessor               http://paymentsite.local/test  
 OtherServiceUrl                http://otherhost:8122/getvalues
-DebugLevel                     Warn                           
+DebugLevel                     Warn   
 ```
+
+When the variables are output as a hashtable, all of the extraneous properties of the variables is excluded.  Only the name value pairs are returned.  This is the format that Powerdeploy expects to be specified when using `Invoke-Powerdeploy` or `Install-DeploymentPackage`. 
 
 ## Questions
 
