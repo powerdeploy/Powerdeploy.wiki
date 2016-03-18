@@ -69,7 +69,7 @@ Get-ConfigurationVariable `
 
 ### Generating a hashtable ###
 
-Powerdeploy expects a hashtable of variables to be supplied on the command line.  `Get-ConfigurationVariable` will provide a hashtable of variables (only if they've been `-Resolved`, since the hashtable needs to have merged values) via the `-AsHashTable` parameter.  Using `-Resolve` and `-AsHashTable` provide the ability to transform environment and application configuration files to the format required for deployment.
+Powerdeploy expects a hashtable of variables to be supplied on the command line.  `Get-ConfigurationVariable` will provide a hashtable of variables if the `-AsHashTable` parameter is specified.  The `-Resolve` parameter is required in order to use `-AsHashTable`.  Using `-Resolve` and `-AsHashTable` provide the ability to transform environment and application configuration files to the format required for deployment.
 
 ```powershell
 Get-ConfigurationVariable `
