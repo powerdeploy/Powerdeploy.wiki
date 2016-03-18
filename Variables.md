@@ -46,7 +46,22 @@ Get-ConfigurationVariable `
     -ApplicationName MyWebsite `
     -Version 1.0.0 `
     -EnvironmentName Integration `
-    -ComputerName testserver
+    -ComputerName testserver | Format-Table
+```
+
+A collection of objects will be returned that indicate the name and value of the variable as well as the scope of the variable.
+
+```
+Scope                               Name              Value                                                                      Type      ScopeName                      
+-----                               ----              -----                                                                      ----      ---------                      
+{Environment}                       SqlDatabase       Data Source=DBServer\int;Initial Catalog=AppData;Integrated Security=True; NameValue {integration}                  
+{Environment}                       PaymentServiceUrl http://paymentsite.local/test                                              NameValue {integration}                  
+{Application, Version}              HostUrl           http://localhost:8888                                                      NameValue {MyWebsite, 1.0.0}             
+{Application, Version}              ApiVersion        1.0.0                                                                      NameValue {MyWebsite, 1.0.0}             
+{Application, Version}              PaymentProcessor  ${env:PaymentServiceUrl}                                                   NameValue {MyWebsite, 1.0.0}             
+{Application, Version}              OtherServiceUrl   http://otherhost:8122/getvalues                                            NameValue {MyWebsite, 1.0.0}             
+{Application, Version}              DebugLevel        Verbose                                                                    NameValue {MyWebsite, 1.0.0}             
+{Application, Version, Environment} DebugLevel        Warn                                                                       NameValue {MyWebsite, 1.0.0, integration}
 ```
 
 You can filter the variables using the appropriate switches.  If only `SettingsPath` is supplied, all variables will be returned.
@@ -64,7 +79,21 @@ Get-ConfigurationVariable `
     -Version 1.0.0 `
     -EnvironmentName Integration `
     -ComputerName testserver `
-    -Resolve
+    -Resolve | Format-Table
+```
+
+In the output using `-Resolve`, notice that only application values are returned.  The environment-scoped variables are no longer required because we've resolved all of the references to environment-scoped variables that were used in the application-scoped variables.  Since Powerdeploy does not use environment-scoped variables unless they are explicitly referenced, they are not needed once they've been resolved.
+
+Also notice that the `PaymentProcessor` variable value is now the actual URL and not an environment placeholder.
+
+```
+Scope                               Name             Value                           Type      ScopeName                      
+-----                               ----             -----                           ----      ---------                      
+{Application, Version, Environment} DebugLevel       Warn                            NameValue {MyWebsite, 1.0.0, integration}
+{Application, Version, Environment} HostUrl          http://localhost:8888           NameValue {MyWebsite, 1.0.0, integration}
+{Application, Version, Environment} ApiVersion       1.0.0                           NameValue {MyWebsite, 1.0.0, integration}
+{Application, Version, Environment} PaymentProcessor http://paymentsite.local/test   NameValue {MyWebsite, 1.0.0, integration}
+{Application, Version, Environment} OtherServiceUrl  http://otherhost:8122/getvalues NameValue {MyWebsite, 1.0.0, integration}    
 ```
 
 ### Generating a hashtable ###
@@ -80,6 +109,18 @@ Get-ConfigurationVariable `
     -ComputerName testserver `
     -Resolve `
     -AsHashTable
+```
+
+When the variables are output as a hashtable, all of the extraneous properties of the variables is excluded.  Only the name value pairs are returned.  This is the format that Powerdeploy expects to be specified when using `Invoke-Powerdeploy` or `Install-DeploymentPackage`. 
+
+```
+Name                           Value                          
+----                           -----                          
+HostUrl                        http://localhost:8888          
+ApiVersion                     1.0.0                          
+PaymentProcessor               http://paymentsite.local/test  
+OtherServiceUrl                http://otherhost:8122/getvalues
+DebugLevel                     Warn                           
 ```
 
 ## Questions
