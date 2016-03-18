@@ -47,7 +47,9 @@ C:\> Get-ConfigurationVariable `
     -Version 1.0.0 `
     -EnvironmentName Integration `
     -ComputerName testserver | Format-Table
+```
 
+```
 Scope                               Name              Value                                                                      Type      ScopeName                      
 -----                               ----              -----                                                                      ----      ---------                      
 {Environment}                       SqlDatabase       Data Source=DBServer\int;Initial Catalog=AppData;Integrated Security=True; NameValue {integration}                  
@@ -78,7 +80,9 @@ C:\> Get-ConfigurationVariable `
     -EnvironmentName Integration `
     -ComputerName testserver `
     -Resolve | Format-Table
+```
 
+```
 Scope                               Name             Value                           Type      ScopeName                      
 -----                               ----             -----                           ----      ---------                      
 {Application, Version, Environment} DebugLevel       Warn                            NameValue {MyWebsite, 1.0.0, integration}
@@ -105,7 +109,9 @@ Get-ConfigurationVariable `
     -ComputerName testserver `
     -Resolve `
     -AsHashTable
+```
 
+```
 Name                           Value                          
 ----                           -----                          
 HostUrl                        http://localhost:8888          
